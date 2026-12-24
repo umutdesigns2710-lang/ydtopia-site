@@ -584,6 +584,83 @@
   .nav .kenar { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: hidden; border-radius: 999px; pointer-events: none; }
   .nav .kenar { inset: 0; width: 100%; height: 100%; }
   .nav { border: 0; padding: 7px; }
+  /* Butonların baloncuğu biraz daha ince ve biraz daha uzun */
+  .nav { padding: 6px 7px; gap: 2px; }
+  .glass-btn { width: 52px; height: 34px; }
+  .topbar { --logo: min(34px, calc((100vw - 252px) / 4.94)); }
+  @media (max-width: 374px) { .glass-btn { width: 47px; } .topbar { --logo: min(34px, calc((100vw - 236px) / 4.94)); } }
+  .topbar { --logo: min(34px, calc((100vw - 222px) / 4.94)); }
+  @media (max-width: 374px) { .topbar { --logo: min(34px, calc((100vw - 206px) / 4.94)); } }
+
+  /* ===== Daha canlı renkler ===== */
+  :root { --mor: 140, 82, 255; }
+  .lit { background:
+      radial-gradient(ellipse 70% 90% at 0% 0%, rgba(var(--mor), 0.26), transparent 70%) padding-box,
+      linear-gradient(#000, #000) padding-box,
+      linear-gradient(135deg, rgba(var(--mor), 1), rgba(var(--mor), 0.35) 38%, rgba(var(--mor), 0.25) 62%, rgba(var(--mor), 1)) border-box; }
+  .big.two { background:
+      radial-gradient(ellipse 70% 90% at 100% 0%, rgba(var(--mor), 0.26), transparent 70%) padding-box,
+      linear-gradient(#000, #000) padding-box,
+      linear-gradient(225deg, rgba(var(--mor), 1), rgba(var(--mor), 0.35) 38%, rgba(var(--mor), 0.25) 62%, rgba(var(--mor), 1)) border-box; }
+  .noktalar i { background: rgba(var(--mor), 0.5); }
+  .noktalar i.on { background: #b07cff; box-shadow: 0 0 10px rgba(var(--mor), 0.8); }
+  .konu-kart .kk-glyph { background: linear-gradient(180deg, #d2b0ff 0%, #9d5cff 55%, #7a32ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sayac.geldi .rozet { background: #8b4dff; border-color: #a06bff; box-shadow: 0 0 16px rgba(var(--mor), 0.55); }
+  .sayac .rozet { background: rgba(var(--mor), 0.32); border-color: rgba(var(--mor), 1); }
+  .sayac .saka { color: #d4b6ff; }
+  .kk-basla { background: #1fdc6a; box-shadow: 0 0 18px rgba(31, 220, 106, 0.35); }
+  .yon { border-color: rgba(var(--mor), 1); }
+
+  /* ===== İlham: kartların içi mora çalan koyu zemin, beyaz simgeler ===== */
+  .lit, .big.two { background:
+      radial-gradient(120% 140% at 100% 0%, rgba(var(--mor), 0.30), transparent 55%) padding-box,
+      linear-gradient(135deg, #1a1230, #0d0c14 70%) padding-box,
+      linear-gradient(135deg, rgba(var(--mor), 1), rgba(var(--mor), 0.45) 38%, rgba(var(--mor), 0.35) 62%, rgba(var(--mor), 1)) border-box; }
+  .lit, .big.two { box-shadow: 0 12px 30px -18px rgba(var(--mor), 0.6); }
+  .kk-ust, .kk-tanim { color: rgba(255, 255, 255, 0.7); }
+  /* Menü: simgeler bembeyaz, camın içinde hafif beyaz ışık */
+  .glass-btn { color: #fff; }
+  .glass-btn svg { filter: none; }
+  .nav { box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.14), -7px -7px 18px -6px rgba(255, 255, 255, 0.32), 7px 7px 18px -6px rgba(255, 255, 255, 0.32); }
+  /* Seçili buton: beyaz cam */
+  .glass-btn[aria-current="page"] { background: linear-gradient(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04)) !important; box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.55), inset 0 -2px 5px rgba(0, 0, 0, 0.35), inset 5px 0 8px -5px rgba(255, 255, 255, 0.35), inset -5px 0 8px -5px rgba(255, 255, 255, 0.35); }
+
+  /* ===== Logo ve butonlar Mucize Karakedi ölçülerinde (375 px telefonda) =====
+     üst çubuk 61 px, logo alanı ~148 px genişlik, menü 129 × 41 px, butonlar 39 × 31 px */
+  .topbar { padding-top: calc(10px + env(safe-area-inset-top, 0px)); padding-bottom: 10px; --logo: 29px; }
+  @media (max-width: 374px) { .topbar { --logo: 29px; } .glass-btn { width: 39px; } }
+  .marka { gap: 6px; }
+  .brand-icon { margin-right: 0; }
+  .nav { padding: 5px; gap: 1px; }
+  .glass-btn { width: 39px; height: 31px; }
+  .glass-btn svg { width: 17px; height: 17px; }
+  /* İlk ekran yeni çubuk yüksekliğine göre: 61 px çubuk + 26 px boşluk */
+  .first { height: max(430px, calc(100vh - 87px - env(safe-area-inset-top, 0px))); height: max(430px, calc(100svh - 87px - env(safe-area-inset-top, 0px))); min-height: 0; }
+  .topbar { --logo: 27.5px; } @media (max-width: 374px) { .topbar { --logo: 27.5px; } }
+  /* Karşılama yazısı logo boyutunda (logonun büyük harfleriyle aynı yükseklik) */
+  .first h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.025em; }
+  .first .hi { font-size: 15px; margin-top: 4px; }
+  /* Karşılama biraz yukarıda ve "YDTopia" yazısıyla aynı hizada başlıyor */
+  main { padding-top: 10px; }
+  .first h1, .first .hi { margin-left: var(--hiza, 33px); }
+  .first { height: max(430px, calc(100vh - 71px - env(safe-area-inset-top, 0px))); height: max(430px, calc(100svh - 71px - env(safe-area-inset-top, 0px))); }
+  .first h1, .first .hi { margin-left: max(0px, calc(var(--hiza, 33px) - 10px)); }
+  .first .hi { font-size: 13.5px; }
+  /* Günün Sorusu kutusu örnek sitenin ilk kartı boyunda: 375 px telefonda 343 × 206 px, köşe 20 px */
+  @media (max-width: 639px) { .first .duo { grid-template-rows: 206px minmax(0, 1fr); } }
+  .sayac { border-radius: 20px; }
+  /* Dil bilgisi kutusu örnek sitenin ikinci kartı boyunda: 343 × 351 px, kartlar arası 18 px, noktalar 10 px altta */
+  @media (max-width: 639px) {
+    .first { height: auto; min-height: 0; }
+    .first .duo { flex: none; grid-template-rows: 206px auto; gap: 18px; }
+    .kaydir-alan { height: auto; }
+    .kaydir { flex: none; height: 351px; }
+  }
+  .konu-kart, .sayac { border-radius: 20px; }
+  .kaydir, .kaydir-alan { border-radius: 20px; }
+  .noktalar { padding-top: 10px; }
+  .noktalar i.on { width: 18px; }
+  .news, .news.kucuk { border-radius: 20px; }
 
   /* Önerilen site kutusu: üst yarı fotoğraf, alt yarı yazı.
      Fotoğraf: Roman Kraft, CC0 (telifsiz), commons.wikimedia.org/wiki/File:Person_reading_a_newspaper_(Unsplash).jpg */
@@ -680,31 +757,23 @@
 <body>
 
 <header class="topbar">
-  <div class="marka"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="simsek" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a874ff"/><stop offset="1" stop-color="#682cc8"/></linearGradient></defs><path d="M13.6 2.2 4.8 13.4h6.1l-1.3 8.4 9.2-11.8h-6.3z" fill="url(#simsek)" stroke="url(#simsek)" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+  <div class="marka"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="simsek" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c08bff"/><stop offset="1" stop-color="#7b2fff"/></linearGradient></defs><path d="M13.6 2.2 4.8 13.4h6.1l-1.3 8.4 9.2-11.8h-6.3z" fill="url(#simsek)" stroke="url(#simsek)" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
   <a class="logo" href="#/" data-go="" aria-label="YDTopia ana ekran"><svg viewBox="0 0 3924 996" role="img" aria-label="YDTopia" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" fill-rule="evenodd" d="M328.5 768.0 281.5 767.0 273.5 763.1 269.7 754.8 269.0 470.0 268.0 457.5 265.2 448.0 256.7 431.1 41.6 70.7 29.3 46.8 27.8 40.6 28.5 36.3 34.7 30.8 48.0 29.2 150.0 29.1 160.1 30.6 167.7 34.7 174.1 43.2 282.3 234.0 318.1 293.3 324.0 300.5 330.9 302.7 336.0 301.4 340.4 297.6 357.4 272.2 378.5 237.3 467.2 78.4 493.9 34.4 501.0 30.4 512.0 29.1 613.0 29.1 625.8 30.8 631.4 35.1 633.2 41.6 624.9 62.4 541.1 201.7 527.0 228.4 403.0 435.7 398.5 445.4 396.0 465.0 396.0 736.0 394.1 758.6 389.9 764.4 381.6 767.3 329.5 768.0ZM1005.5 768.0 752.0 768.0 739.4 765.7 732.8 758.6 731.0 740.0 731.0 54.0 732.8 38.4 736.0 33.5 740.4 30.8 757.0 29.0 998.0 29.5 1023.3 34.3 1049.1 36.4 1097.8 48.5 1119.0 55.6 1161.3 73.9 1216.1 110.6 1232.9 125.6 1262.0 155.2 1271.2 166.8 1294.9 202.4 1318.3 250.5 1335.6 303.0 1343.5 343.0 1343.6 458.9 1336.3 498.1 1329.1 525.0 1315.2 560.1 1294.0 601.5 1261.6 647.2 1241.2 668.9 1222.4 685.9 1180.4 713.9 1131.8 738.3 1108.4 747.0 1055.0 760.6 1006.5 767.9ZM1657.5 768.0 1579.4 767.4 1569.9 763.4 1565.6 753.7 1565.0 174.0 1563.2 155.2 1556.8 147.2 1545.9 144.3 1396.0 143.9 1386.5 143.0 1379.6 140.2 1375.4 135.1 1373.6 125.8 1373.6 49.1 1376.1 37.1 1383.8 30.8 1399.0 29.1 1865.0 28.9 1880.5 31.2 1885.1 34.6 1887.6 38.9 1889.4 52.0 1889.2 125.9 1887.0 135.5 1881.6 141.2 1868.0 144.0 1716.1 144.4 1705.0 147.5 1699.7 155.2 1698.0 174.0 1697.7 750.9 1695.3 760.7 1689.3 765.8 1679.9 767.7 1658.5 768.0ZM3219.6 162.0 3210.8 161.3 3203.9 158.8 3199.9 154.6 3197.6 147.6 3197.1 50.0 3198.1 40.7 3200.6 35.1 3207.7 30.6 3219.0 29.2 3303.9 29.2 3312.1 30.2 3317.7 32.8 3321.9 38.6 3323.5 49.1 3323.4 140.9 3322.4 150.0 3319.8 155.7 3313.9 159.9 3304.9 161.6 3220.5 162.0ZM1004.5 652.9 1021.5 651.3 1054.3 642.6 1073.1 635.6 1101.9 620.3 1126.8 602.5 1154.6 575.4 1164.9 563.7 1178.8 543.3 1194.3 514.1 1202.3 491.6 1209.7 462.1 1216.2 421.7 1216.1 381.0 1209.8 340.8 1204.0 317.5 1185.8 272.6 1163.9 238.1 1118.8 192.5 1084.2 171.3 1048.5 156.9 1027.5 151.7 984.7 144.6 887.0 143.9 870.5 145.3 864.6 148.0 860.9 152.4 858.1 168.0 857.9 557.0 858.1 627.0 859.4 641.1 865.1 649.5 876.1 652.7 1003.5 652.9ZM2181.5 780.0 2119.2 779.6 2060.6 767.1 2035.2 756.6 1978.8 726.8 1931.6 680.0 1903.1 637.8 1882.3 587.2 1871.4 538.7 1871.4 466.1 1879.0 424.0 1895.7 377.2 1924.2 328.7 1970.4 282.1 2016.0 251.3 2033.9 242.3 2066.1 231.3 2110.4 221.8 2185.0 221.0 2202.6 222.9 2234.5 231.3 2268.4 243.1 2295.9 256.9 2320.6 273.2 2368.9 320.0 2398.9 364.7 2408.9 384.7 2419.6 415.2 2429.3 454.3 2429.7 541.9 2422.5 581.2 2404.7 625.5 2392.5 649.0 2378.0 671.0 2354.9 697.4 2326.2 723.6 2296.4 744.0 2268.4 757.9 2241.8 767.5 2223.6 772.7 2182.4 779.9ZM2554.5 970.8 2544.6 969.4 2538.1 965.9 2533.5 959.4 2532.0 951.0 2536.2 925.9 2537.0 910.0 2536.7 796.0 2532.6 767.0 2536.0 746.9 2536.9 730.0 2537.1 556.0 2536.4 527.2 2532.2 504.9 2531.5 491.0 2536.9 451.0 2536.9 258.0 2537.6 247.4 2539.8 240.4 2545.7 235.1 2555.1 233.2 2627.0 233.0 2641.9 234.5 2647.1 237.6 2650.1 242.1 2653.7 273.7 2656.4 278.9 2661.0 281.0 2668.6 278.3 2702.0 253.5 2723.5 240.7 2756.7 229.2 2792.0 221.5 2858.0 221.5 2895.7 228.2 2922.7 237.1 2961.4 256.3 2985.8 272.4 2996.1 281.2 3028.8 314.3 3050.5 343.0 3069.4 380.0 3080.7 413.8 3088.1 443.4 3090.8 470.6 3095.5 496.1 3090.7 526.3 3089.0 559.4 3075.5 609.0 3053.5 653.6 3039.1 675.6 3027.0 689.3 2991.0 724.5 2968.7 740.2 2943.5 754.0 2915.0 767.0 2898.1 772.3 2865.7 778.7 2850.0 780.1 2801.1 779.6 2759.1 772.3 2726.2 760.2 2693.1 743.3 2674.3 729.9 2668.9 728.6 2663.9 730.0 2659.6 736.1 2658.1 748.0 2657.8 944.0 2655.9 957.3 2651.3 962.8 2643.6 965.4 2590.0 966.2 2555.4 970.8ZM3634.5 779.9 3571.2 779.5 3535.9 771.4 3517.5 765.3 3499.3 756.5 3475.7 740.8 3465.6 732.2 3449.7 710.8 3439.0 692.5 3432.9 677.8 3426.4 653.1 3424.9 636.0 3425.3 607.2 3433.2 573.3 3445.1 548.8 3467.4 518.9 3496.9 498.4 3526.1 483.4 3550.4 474.8 3618.2 456.7 3652.4 449.7 3747.6 436.1 3761.5 431.4 3769.4 424.2 3772.1 414.8 3771.0 404.0 3764.0 379.5 3748.2 355.8 3730.4 341.2 3710.3 332.2 3671.8 324.6 3660.7 325.1 3634.4 331.6 3605.6 342.1 3594.6 350.0 3578.9 365.0 3564.5 380.0 3552.3 395.7 3542.2 400.6 3535.3 400.5 3527.3 398.2 3456.6 366.9 3449.4 361.2 3447.8 353.2 3450.6 344.8 3463.0 321.5 3488.8 288.2 3514.9 267.7 3548.4 246.8 3591.7 230.7 3627.5 221.9 3715.5 221.9 3749.7 228.7 3770.1 235.2 3808.8 253.7 3822.3 262.2 3852.9 292.1 3862.5 303.8 3877.5 327.1 3889.0 359.5 3893.0 374.3 3894.0 388.0 3893.7 753.7 3889.5 763.2 3878.8 767.5 3790.7 766.9 3785.1 764.4 3781.9 760.6 3776.9 731.5 3773.4 726.8 3768.6 725.8 3755.9 731.4 3728.3 751.3 3702.9 763.9 3669.7 773.1 3635.4 779.8ZM3294.5 768.0 3211.4 767.3 3201.6 762.9 3197.7 753.6 3197.1 258.0 3197.9 246.5 3200.0 240.4 3204.0 236.3 3211.2 233.8 3308.4 233.3 3318.0 237.3 3322.8 247.2 3323.0 749.9 3321.4 758.9 3316.6 764.9 3309.6 767.2 3295.5 768.0ZM2165.9 669.7 2197.2 661.7 2220.9 652.2 2246.7 634.5 2264.3 615.8 2280.8 590.3 2295.0 559.6 2302.4 520.0 2302.1 475.2 2290.0 430.5 2279.1 407.6 2268.6 393.9 2232.6 358.6 2201.6 341.5 2188.7 337.1 2175.0 336.0 2121.0 336.9 2090.8 346.4 2064.0 363.3 2034.6 392.1 2018.9 414.4 2009.3 435.8 1999.3 473.8 1997.8 499.0 1998.5 527.7 2005.9 559.8 2011.5 573.1 2025.1 598.4 2049.8 629.7 2075.0 646.8 2106.5 662.1 2143.5 670.1 2165.0 669.8ZM2816.3 668.4 2857.3 663.1 2883.7 651.2 2903.7 638.2 2929.5 610.9 2947.2 582.7 2961.3 541.2 2963.1 526.0 2962.7 474.2 2960.2 461.3 2949.8 429.7 2938.4 406.4 2928.4 393.2 2894.3 359.6 2870.1 346.1 2845.1 337.5 2785.0 336.3 2757.8 343.4 2732.4 355.9 2719.8 366.3 2696.6 389.7 2688.9 399.4 2674.3 423.0 2665.0 450.5 2658.7 479.1 2658.2 520.9 2668.7 563.7 2681.0 591.6 2693.0 608.1 2720.9 635.7 2734.8 646.6 2766.4 662.1 2815.4 668.5ZM3648.4 687.7 3675.7 681.2 3698.9 672.4 3726.0 654.7 3738.6 642.3 3755.6 616.6 3765.4 594.5 3771.3 545.0 3770.1 537.4 3766.6 532.6 3759.8 529.5 3750.7 529.3 3632.3 547.9 3589.4 563.0 3578.7 570.0 3568.7 580.2 3556.6 602.3 3552.6 617.1 3554.8 635.0 3563.7 655.9 3580.0 671.9 3592.9 679.6 3624.3 687.6 3647.5 687.8Z"/></svg></a></div>
 
   <div class="nav-wrap">
   <nav class="nav" aria-label="Bölümler"><svg class="kenar" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="kenarIsik" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".3" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient></defs><rect x="0" y="0" width="100%" height="100%" rx="999" fill="none" stroke="url(#kenarIsik)" stroke-width="2"/></svg>
-    <!-- 1. Kelime: Google Translate tarzı, siyah-beyaz, G yerine A -->
-    <button class="glass-btn" type="button" data-go="kelime">
+    <!-- 1. Ana menü: beyaz dolu ev -->
+    <button class="glass-btn" type="button" data-go="">
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="9" y="9" width="13" height="13" rx="2.5"/>
-        <path d="M16.2 20.8 18.5 15.4l2.3 5.4M17 19h3"/>
-        <rect x="2" y="2" width="13" height="13" rx="2.5" fill="currentColor" stroke="currentColor"/>
-        <g stroke="#000000" stroke-width="1.3">
-          <path d="M8.5 4.6v1.2M5 6.3h7"/>
-          <path d="M11 6.6C10.5 9 8.6 11 5.6 12"/>
-          <path d="M6.2 7.2C7.2 9.6 9.1 11.5 11.6 12.2"/>
-        </g>
+        <path d="M3.6 10.4 12 3.5l8.4 6.9v9.2a1.1 1.1 0 0 1-1.1 1.1h-4.6v-5.9H9.3v5.9H4.7a1.1 1.1 0 0 1-1.1-1.1z" fill="currentColor"/>
       </svg>
-      <span class="sr-only">Kelime</span>
+      <span class="sr-only">Ana menü</span>
     </button>
 
     <!-- 2. Ders Çalış: açık kitap -->
     <button class="glass-btn" type="button" data-go="ders">
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 6.4C10 4.9 7 4.4 3 4.6v13.6c4-.2 7 .3 9 1.8 2-1.5 5-2 9-1.8V4.6c-4-.2-7 .3-9 1.8z"/>
-        <path d="M12 6.4V20"/>
+        <path d="M12 6.4C10 4.9 7 4.4 3 4.6v13.6c4-.2 7 .3 9 1.8 2-1.5 5-2 9-1.8V4.6c-4-.2-7 .3-9 1.8z" fill="currentColor"/>
       </svg>
       <span class="sr-only">Ders Çalış</span>
     </button>
@@ -712,8 +781,8 @@
     <!-- 3. Profil: basit insan -->
     <button class="glass-btn" type="button" data-go="profil">
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="8" r="3.6"/>
-        <path d="M5 20c0-3.9 3.1-6 7-6s7 2.1 7 6"/>
+        <circle cx="12" cy="8" r="3.6" fill="currentColor"/>
+        <path d="M5 20c0-3.9 3.1-6 7-6s7 2.1 7 6z" fill="currentColor"/>
       </svg>
       <span class="sr-only">Profil</span>
     </button>
@@ -1274,6 +1343,14 @@
   }
   kenarAyarla();
   window.addEventListener("resize", kenarAyarla);
+
+  /* Karşılamanın sol kenarını logodaki yazının başlangıcına hizala */
+  function hizala() {
+    var l = document.querySelector(".logo svg"), m = document.getElementById("app");
+    if (l && m) document.documentElement.style.setProperty("--hiza", Math.max(0, l.getBoundingClientRect().left - m.getBoundingClientRect().left - parseFloat(getComputedStyle(m).paddingLeft)) + "px");
+  }
+  hizala(); window.addEventListener("resize", hizala);
+  if (document.fonts) document.fonts.ready.then(hizala);
 </script>
 
 </body>
