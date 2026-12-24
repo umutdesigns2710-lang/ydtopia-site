@@ -772,6 +772,74 @@
   .secici-oge b { font-size: clamp(13px, 3.8vw, 14px); white-space: nowrap; }
   @media (max-width: 340px) { .secici { margin-left: 0; max-width: 100%; } }
 
+  /* ===== Ders Çalış: örnek içerik ===== */
+  .ders-alan { margin-top: 16px; display: grid; gap: 12px; }
+  .ders-alan.gir > * { animation: dersGir 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .ders-alan.gir > *:nth-child(2) { animation-delay: 0.06s; }
+  .ders-alan.gir > *:nth-child(3) { animation-delay: 0.12s; }
+  @keyframes dersGir { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .ders-ozet { flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; border-radius: 20px; cursor: default; }
+  .ders-ozet:active { transform: none; }
+  .do-sol { display: flex; flex-direction: column; min-width: 0; }
+  .do-etiket { color: #b98bff; font-size: 13px; font-weight: 700; }
+  .ders-ozet strong { font-size: 24px; line-height: 1.15; letter-spacing: -0.03em; margin-top: 2px; }
+  .do-alt { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .halka { flex: none; position: relative; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%;
+    background: conic-gradient(#a970ff calc(var(--p) * 1%), rgba(var(--mor), 0.18) 0); }
+  .halka::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #0d0b16; }
+  .halka span { position: relative; font-size: 14px; font-weight: 700; }
+  .ders-liste { display: block; padding: 6px; border-radius: 20px; cursor: default; }
+  .ders-liste:active { transform: none; }
+  .ders-satir { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 10px; border: 0; border-radius: 14px; background: none; color: #fff; text-align: left; cursor: pointer; transition: background 0.2s ease; }
+  .ders-satir + .ders-satir { border-top: 1px solid rgba(255, 255, 255, 0.06); border-radius: 0 0 14px 14px; }
+  @media (hover: hover) { .ders-satir:hover { background: rgba(var(--mor), 0.12); } }
+  .ders-satir:active { background: rgba(var(--mor), 0.18); }
+  .ders-satir:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ds-no { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(var(--mor), 0.9); color: #c9a8ff; font-size: 14px; font-weight: 700; }
+  .ds-metin { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .ds-metin b { font-size: 15.5px; font-weight: 700; line-height: 1.25; }
+  .ds-metin small { color: var(--muted); font-size: 13px; line-height: 1.3; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ds-ok { flex: none; width: 18px; height: 18px; fill: none; stroke: rgba(255, 255, 255, 0.45); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .ders-not { margin: 2px 4px 0; font-size: 12.5px; }
+  @media (prefers-reduced-motion: reduce) { .ders-alan.gir > * { animation: none; } }
+
+  /* ===== Ders Çalış, ikinci deneme: devam kartı, arama, seviye, rastgele ===== */
+  .devam { flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 16px 16px 18px; border-radius: 20px; }
+  .bos-devam { cursor: default; } .bos-devam:active { transform: none; }
+  .dv-metin { display: flex; flex-direction: column; min-width: 0; }
+  .dv-etiket { color: #b98bff; font-size: 13px; font-weight: 700; }
+  .devam b { font-size: 21px; line-height: 1.2; letter-spacing: -0.025em; margin-top: 3px; }
+  .devam small { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .dv-oynat { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; }
+  .dv-oynat svg { width: 20px; height: 20px; fill: #000; margin-left: 3px; }
+  .arac { display: flex; gap: 8px; }
+  .ara { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 999px; background: #0d0b16; border: 1px solid rgba(var(--mor), 0.45); }
+  .ara:focus-within { border-color: rgba(var(--mor), 1); }
+  .ara svg { flex: none; width: 18px; height: 18px; fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 2; stroke-linecap: round; }
+  .ara input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: #fff; font: inherit; font-size: 16px; }
+  .ara input::placeholder { color: rgba(255, 255, 255, 0.45); }
+  .ara input::-webkit-search-cancel-button { filter: invert(1); opacity: 0.5; }
+  .sans { flex: none; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 999px; border: 0; background: #fff; color: #000; font-weight: 700; font-size: 14px; cursor: pointer; transition: transform 0.35s var(--spring); }
+  .sans svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  .sans:active { transform: scale(0.94); }
+  .cipler { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .cipler::-webkit-scrollbar { display: none; }
+  .cip { flex: none; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); background: none; color: rgba(255, 255, 255, 0.8); font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .cip.on { background: rgba(var(--mor), 0.28); border-color: rgba(var(--mor), 1); color: #fff; }
+  .ds-alt { display: flex; align-items: center; gap: 8px; margin-top: 5px; color: var(--muted); font-size: 12px; font-weight: 600; }
+  .sv { padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+  .sv-t { background: rgba(34, 197, 94, 0.16); color: #6ee7a0; }
+  .sv-o { background: rgba(250, 204, 21, 0.14); color: #fcd75a; }
+  .sv-i { background: rgba(248, 113, 113, 0.16); color: #fca5a5; }
+  .ds-bitti { color: #b98bff; }
+  .ders-satir { min-height: 72px; padding: 10px 10px 10px 12px; }
+  .ds-yok { padding: 18px 12px; color: var(--muted); font-size: 14px; text-align: center; }
+  .ders-alan.gir > *:nth-child(4) { animation-delay: 0.18s; }
+  .ders-alan.gir > *:nth-child(5) { animation-delay: 0.24s; }
+  .ders-alan { grid-template-columns: minmax(0, 1fr); }
+  .ders-alan > * { min-width: 0; }
+  .ders-satir { min-height: 60px; }
+
   /* Önerilen site kutusu: üst yarı fotoğraf, alt yarı yazı.
      Fotoğraf: Roman Kraft, CC0 (telifsiz), commons.wikimedia.org/wiki/File:Person_reading_a_newspaper_(Unsplash).jpg */
   .news { position: relative; overflow: hidden; text-decoration: none; color: inherit; padding: 0; display: grid; grid-template-rows: 1fr 1fr; grid-template-columns: 100%; gap: 0; }
@@ -1374,6 +1442,47 @@
     ["butunluk", "Anlam Bütünlüğünü Bozan Cümle"]
   ];
   var OK_ASAGI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
+  /* ÖRNEK İÇERİK: her konu başlığının altındaki dersler.
+     [başlık, alt yazı, seviye (Temel/Orta/İleri), süre (dk), (isteğe bağlı) gideceği sayfa, İngilizce mi] */
+  var ADIMLAR = [["Nasıl Çözülür?", "Soru tipini tanı, ipuçlarını öğren", "Temel", 6], ["Çözümlü Örnekler", "Adım adım açıklamalı sorular", "Orta", 10], ["Alıştırma", "10 soruluk kısa test", "Orta", 12], ["Mini Deneme", "Süreli, gerçek sınav gibi", "İleri", 20]];
+  var GRAMER_SEVIYE = { zamanlar: ["Temel", 12], modals: ["Orta", 10], baglaclar: ["Orta", 9], relative: ["Orta", 11], "if": ["Orta", 10], passive: ["Temel", 8], gerund: ["İleri", 9] };
+  var SEVIYELER = ["Tümü", "Temel", "Orta", "İleri"];
+  function dersListesi(kat) {
+    if (kat === "dilbilgisi") return gramer().map(function (t) { var b = GRAMER_BILGI[t.id] || ["", ""], v = GRAMER_SEVIYE[t.id] || ["Orta", 10]; return [t.title, b[0], v[0], v[1], null, true]; });
+    if (kat === "kelime") return [["YDT Kelime Kartları", "Her gün 10 kart, tekrar sistemiyle", "Temel", 5, "kartlar"], ["Phrasal Verbs", "give up, carry out, bring about", "Orta", 8], ["Edatlı Kalıplar", "depend on, result in, consist of", "Orta", 8], ["Eş ve Zıt Anlamlılar", "increase = rise, decline ≠ grow", "İleri", 7]];
+    return ADIMLAR;
+  }
+  var dersFiltre = { ara: "", seviye: "Tümü" };
+  function dersCiz(kat) {
+    var alan = app.querySelector(".ders-alan"); if (!alan) return;
+    var k = KATEGORI.filter(function (x) { return x[0] === kat; })[0], son = S.sonDers;
+    var sonK = son && KATEGORI.filter(function (x) { return x[0] === son[0]; })[0];
+    alan.innerHTML =
+      /* Kaldığın yerden devam: tamamlanma yüzdesi yerine son çalışılan ders */
+      (son && sonK ? '<button class="tile lit devam" type="button" data-kat="' + son[0] + '" data-no="' + son[1] + '"><span class="dv-metin"><span class="dv-etiket">Kaldığın yerden devam et</span><b' + (son[3] ? ' lang="en"' : "") + '>' + esc(son[2]) + '</b><small>' + esc(sonK[1]) + '</small></span><span class="dv-oynat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></button>'
+        : '<div class="tile lit devam bos-devam"><span class="dv-metin"><span class="dv-etiket">Hoş geldin</span><b>İlk dersini seç</b><small>Aşağıdan bir ders aç</small></span></div>') +
+      '<div class="tile lit ders-liste"></div><p class="meta ders-not">Bu bölüm örnek. Dersler eklendikçe liste uzayacak.</p>';
+    function listeCiz() {
+      var nl = function (t) { return t.toLocaleLowerCase("tr").replace(/ı/g, "i"); }, q = nl(dersFiltre.ara.trim()), liste = dersListesi(kat).map(function (d, i) { return [d, i]; }).filter(function (x) {
+        var d = x[0]; return (dersFiltre.seviye === "Tümü" || d[2] === dersFiltre.seviye) && (!q || nl(d[0] + " " + d[1]).indexOf(q) >= 0);
+      }), calisilan = S.calisilan || {};
+      alan.querySelector(".ders-liste").innerHTML = liste.length ? liste.map(function (x) {
+        var d = x[0], i = x[1], bitti = calisilan[kat + ":" + i];
+        return '<button class="ders-satir" type="button" data-no="' + i + '"><span class="ds-metin"><b' + (d[5] ? ' lang="en"' : "") + '>' + esc(d[0]) + '</b><small>' + esc(d[1]) + '</small></span><svg class="ds-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>';
+      }).join("") : '<p class="ds-yok">Bu aramaya uyan ders yok.</p>';
+    }
+    function ac(i) {
+      var d = dersListesi(kat)[i]; if (!d) return;
+      S.sonDers = [kat, i, d[0], !!d[5]]; S.calisilan = S.calisilan || {}; S.calisilan[kat + ":" + i] = 1; save(); worked();
+      if (d[4]) { go(d[4]); return; }
+      dersCiz(kat);
+    }
+    listeCiz();
+    alan.querySelector(".ders-liste").addEventListener("click", function (e) { var r = e.target.closest(".ders-satir"); if (r) ac(+r.getAttribute("data-no")); });
+    var dv = alan.querySelector("button.devam");
+    if (dv) dv.onclick = function () { var kk = dv.getAttribute("data-kat"); if (kk !== kat) { S.dersKat = kk; save(); ders(); return; } ac(+dv.getAttribute("data-no")); };
+    alan.classList.remove("gir"); void alan.offsetWidth; alan.classList.add("gir");
+  }
   function ders() {
     var secili = KATEGORI.filter(function (k) { return k[0] === S.dersKat; })[0] || KATEGORI[1];
     app.innerHTML = '<h1 class="sr-only" tabindex="-1">Ders Çalış</h1>' +
@@ -1383,7 +1492,8 @@
       KATEGORI.map(function (k) { return '<span class="secici-golge" aria-hidden="true">' + k[1] + "</span>"; }).join("") + '</span>' + OK_ASAGI + '</button>' +
       '<div class="secici-liste" id="secici-liste" role="menu" hidden>' + KATEGORI.map(function (k) {
         return '<button class="secici-oge' + (k === secili ? " on" : "") + '" type="button" role="menuitemradio" aria-checked="' + (k === secili) + '" data-kat="' + k[0] + '"><span><b>' + k[1] + '</b></span><svg class="tik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>';
-      }).join("") + "</div></div>";
+      }).join("") + "</div></div>" + '<div class="ders-alan"></div>';
+    dersCiz(secili[0]);
     var kap = app.querySelector(".secici"), btn = kap.querySelector(".secici-btn"), liste = kap.querySelector(".secici-liste");
     function ac(evet) {
       btn.setAttribute("aria-expanded", evet);
@@ -1397,6 +1507,7 @@
       S.dersKat = o.getAttribute("data-kat"); save();
       var k = KATEGORI.filter(function (x) { return x[0] === S.dersKat; })[0];
       kap.querySelector(".secici-ad").textContent = k[1];
+      dersCiz(k[0]);
       liste.querySelectorAll(".secici-oge").forEach(function (x) { var on = x === o; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
       ac(false); btn.focus();
     });
