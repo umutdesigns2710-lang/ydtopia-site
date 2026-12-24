@@ -662,6 +662,48 @@
   .noktalar i.on { width: 18px; }
   .news, .news.kucuk { border-radius: 20px; }
 
+  /* ===== Dil bilgisi kartı: konu, kartın içindeki küçük kutuda; Başla altta ortada; boşluklar kırpıldı ===== */
+  .kaydir .konu-kart { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 14px; padding: 12px 12px 14px; text-align: center; overflow: hidden; }
+  .kk-ic { position: relative; flex: none; height: 178px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 30px 46px 12px; border-radius: 14px; overflow: hidden;
+    background: radial-gradient(120% 120% at 100% 0%, rgba(var(--mor), 0.38), transparent 60%), linear-gradient(135deg, #24174a, #110e1c 75%); border: 1px solid rgba(var(--mor), 0.35); }
+  .kaydir .kk-ust { position: absolute; left: 14px; right: 14px; top: 11px; }
+  .kaydir .kk-glyph { padding-bottom: 2px; }
+  .kaydir .konu-kart .kk-glyph { font-size: clamp(34px, 10.5vw, 46px); }
+  .kaydir .konu-kart .kk-glyph.uzun { font-size: clamp(27px, 8vw, 36px); }
+  .kaydir .konu-kart.sik2 .kk-glyph, .kaydir .konu-kart.sik3 .kk-glyph { font-size: 26px; }
+  .kaydir .kk-basla { position: static; transform: none; align-self: center; flex: none; min-height: 44px; padding: 0 30px; }
+  .kaydir .kk-basla:active { transform: scale(0.94); }
+  @media (max-width: 639px) { .kaydir { height: auto; } }
+  /* Sağ-sol butonları küçük kutunun ortasında */
+  .kaydir-alan .yon { top: 101px; margin-top: -20px; }
+  @media (min-width: 640px) {
+    .first { height: auto; }
+    .first .duo { flex: none; grid-auto-rows: auto; align-items: start; }
+    .kaydir { height: auto; flex: none; }
+    .sayac { height: 264px; }
+  }
+  /* İç kutu siyah; çevresinde dış kartlarla aynı ışıklı mor çizgi */
+  .kk-ic { border: 1px solid transparent; background:
+      linear-gradient(#000, #000) padding-box,
+      linear-gradient(135deg, rgba(var(--mor), 1), rgba(var(--mor), 0.35) 38%, rgba(var(--mor), 0.25) 62%, rgba(var(--mor), 1)) border-box;
+    box-shadow: 0 12px 30px -18px rgba(var(--mor), 0.6); }
+  /* İç kutunun siyahına, çizginin parladığı köşelerden hafif mor ışık */
+  .kk-ic { background:
+      radial-gradient(70% 90% at 0% 0%, rgba(var(--mor), 0.22), transparent 70%) padding-box,
+      radial-gradient(70% 90% at 100% 100%, rgba(var(--mor), 0.18), transparent 70%) padding-box,
+      linear-gradient(#000, #000) padding-box,
+      linear-gradient(135deg, rgba(var(--mor), 1), rgba(var(--mor), 0.35) 38%, rgba(var(--mor), 0.25) 62%, rgba(var(--mor), 1)) border-box; }
+
+  /* ===== Netlik: bulanık dış ışıklar ve filtreler kaldırıldı, kenarlar keskin ===== */
+  .nav { box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+  .topbar .logo svg, .topbar .brand-icon svg, .glass-btn svg { filter: none; }
+  .kk-basla { box-shadow: none; }
+  .sayac.geldi .rozet { box-shadow: none; }
+  .noktalar i.on { box-shadow: none; }
+  .yon { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 0, 0, 0.6); }
+  .glass-btn, .kk-basla, .basla, .yon { -webkit-font-smoothing: antialiased; transform: translateZ(0); backface-visibility: hidden; }
+  .glass-btn:active, .kk-basla:active, .basla:active, .yon:active { transform: scale(0.94); }
+
   /* Önerilen site kutusu: üst yarı fotoğraf, alt yarı yazı.
      Fotoğraf: Roman Kraft, CC0 (telifsiz), commons.wikimedia.org/wiki/File:Person_reading_a_newspaper_(Unsplash).jpg */
   .news { position: relative; overflow: hidden; text-decoration: none; color: inherit; padding: 0; display: grid; grid-template-rows: 1fr 1fr; grid-template-columns: 100%; gap: 0; }
@@ -1205,10 +1247,10 @@
     var adet = liste.length, k = '<div class="kaydir-alan" tabindex="0" aria-label="Dil bilgisi konuları, kaydırmak için sağ ve sol ok tuşları"><div class="kaydir">', n = '';
     liste.forEach(function (t, i) {
       var b = GRAMER_BILGI[t.id] || [t.en || "", ""];
-      k += '<div class="tile lit big two konu-kart" role="group" aria-label="' + esc(t.title) + ', ' + (i + 1) + ' / ' + adet + '">' +
+      k += '<div class="tile lit big two konu-kart" role="group" aria-label="' + esc(t.title) + ', ' + (i + 1) + ' / ' + adet + '"><div class="kk-ic">' +
         '<span class="kk-ust"><span>Dil bilgisi</span><span>' + (i + 1) + ' / ' + adet + '</span></span>' +
         '<strong class="kk-glyph' + (t.title.length > 18 ? " uzun" : "") + '" lang="en">' + esc(t.title) + '</strong>' +
-        '<span class="kk-alt"><span class="kk-tr">' + esc(b[0]) + '</span><span class="kk-tanim">' + esc(b[1]) + "</span></span>" +
+        '<span class="kk-alt"><span class="kk-tr">' + esc(b[0]) + '</span><span class="kk-tanim">' + esc(b[1]) + "</span></span></div>" +
         '<button class="kk-basla" type="button" aria-label="' + esc(t.title) + ' konusuna başla">Başla</button></div>';
     });
     for (var j = 0; j < adet; j++) n += "<i" + (j ? "" : ' class="on"') + "></i>";
@@ -1220,7 +1262,7 @@
       alan.querySelectorAll(".konu-kart").forEach(function (k) {
         k.classList.remove("sik", "sik2", "sik3");
         var ust = k.querySelector(".kk-ust").offsetHeight + 16;
-        function tasiyor() { var bt = k.querySelector(".kk-basla"), al = k.querySelector(".kk-alt"); return k.scrollHeight > k.clientHeight + 1 || (bt && al.getBoundingClientRect().bottom + 12 > bt.getBoundingClientRect().top) || k.querySelector(".kk-glyph").offsetTop < ust && getComputedStyle(k.querySelector(".kk-glyph")).display !== "none"; }
+        function tasiyor() { var ic = k.querySelector(".kk-ic") || k; return ic.scrollHeight > ic.clientHeight + 1 || k.querySelector(".kk-glyph").offsetTop < ust && getComputedStyle(k.querySelector(".kk-glyph")).display !== "none"; }
         if (tasiyor()) k.classList.add("sik");
         if (tasiyor()) k.classList.add("sik2");
         if (tasiyor()) k.classList.add("sik3");
